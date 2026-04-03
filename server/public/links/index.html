@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Portal</title>
+  <link rel="stylesheet" href="/components/shared/styles.css" />
+</head>
+<body class="menu-body">
+  <header class="topbar">
+    <div class="brand">AAHA</div>
+    <nav class="nav">
+      <a href="/menu/index.html">Customer</a>
+      <a href="/admin/login.html">Staff / Admin</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Customer Share Link</div>
+        <h1>Send one premium link to your customers.</h1>
+        <p class="muted">
+          This link opens the AAHA customer menu. Staff access is managed inside User Management.
+        </p>
+        <div class="hero-actions">
+          <a class="button gold" href="/menu/index.html">Customer Menu</a>
+          <a class="button" href="/admin/login.html">Staff / Admin</a>
+          <button id="shareWhatsApp" class="ghost">Send via WhatsApp</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card glow">
+          <h3>Customer Share Link</h3>
+          <p class="muted">Use this link only for customers.</p>
+          <div class="copy-row">
+            <input id="customerLink" class="input" readonly />
+            <button class="icon-button" data-copy="customerLink" aria-label="Copy link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Company Control Center</h3>
+          <p class="muted">Admin and staff log in separately for operations.</p>
+          <div class="pill">Premium</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/components/links/links.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Links</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0f1b2d" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Link</h1>
+        </div>
+      </header>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Customer Share Link</div>
+          <h1>Send one premium link to your customers.</h1>
+          <p class="muted">
+            This link opens the AAHA customer menu. No login required. Multiple customers can use it at the same time.
+          </p>
+          <div class="hero-actions">
+            <a class="button gold" href="/menu/index.html">Customer Menu</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card glow">
+            <h3>Customer Share Link</h3>
+            <p class="muted">Use this link only for customers.</p>
+            <div class="copy-row">
+              <input id="customerLink" class="input" readonly />
+              <button class="icon-button" data-copy="customerLink" aria-label="Copy link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="muted small" style="margin-top:12px">Send this single link to customers.</div>
+            <div class="hero-actions" style="margin-top:12px">
+              <button id="installApp" class="button secondary">Install AAHA</button>
+            </div>
+            <div class="muted small" style="margin-top:8px">Install works on Chrome/Edge once the prompt appears.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2 section">
+        <div class="card link-card">
+          <div class="link-card-head">
+            <div>
+              <h3>AAHA System Links</h3>
+              <p class="muted">Use these official URLs when sharing and onboarding.</p>
+            </div>
+            <span class="badge">Live</span>
+          </div>
+          <div class="link-grid">
+            <div class="link-item">
+              <label class="label">Admin Login</label>
+              <div class="copy-row">
+              <input id="adminLink" class="input" readonly value="https://aaha-952ac.web.app/admin" />
+                <button class="icon-button" data-copy="adminLink" aria-label="Copy admin link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="link-item">
+              <label class="label">Customer Menu</label>
+              <div class="copy-row">
+              <input id="customerMenuLink" class="input" readonly value="https://aaha-952ac.web.app/menu" />
+                <button class="icon-button" data-copy="customerMenuLink" aria-label="Copy customer link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="link-item">
+              <label class="label">Link Page</label>
+              <div class="copy-row">
+              <input id="linkPageUrl" class="input" readonly value="https://aaha-952ac.web.app/links" />
+                <button class="icon-button" data-copy="linkPageUrl" aria-label="Copy link page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card link-card">
+          <div class="link-card-head">
+            <div>
+              <h3>Security Token</h3>
+              <p class="muted">Visible only to Super Admin accounts.</p>
+            </div>
+            <span id="secretRole" class="badge">Restricted</span>
+          </div>
+          <div class="form-stack">
+            <label class="label">JWT Secret</label>
+            <div class="copy-row">
+              <input id="jwtSecret" class="input masked" readonly value="****************" />
+              <button id="copySecret" class="icon-button" data-copy="jwtSecret" aria-label="Copy JWT secret">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div id="secretHint" class="muted small">Only Super Admin can reveal this value.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 section">
+        <div class="card">
+          <h3>Share Message</h3>
+          <p class="muted">Customize the WhatsApp share text.</p>
+          <div class="form-stack">
+            <textarea id="linkMessage" class="input" rows="3" placeholder="AAHA customer menu link:"></textarea>
+            <button id="saveLinkSettings" class="button">Save Message</button>
+          </div>
+        </div>
+        <div class="card promo-upload-card">
+          <h3>Promotional Video</h3>
+          <p class="muted">Upload once from here. It will auto-play in customer menu hero.</p>
+          <div class="upload-box promo-drop" id="promoVideoDrop">
+            <label class="dropzone">
+              <input id="promoVideoInput" type="file" accept="video/mp4,video/webm,video/ogg" />
+              <div class="drop-text">Drag and drop promotional video here or click to select</div>
+              <div class="muted small">Accepted: MP4/WebM/OGG · Max target size: 1GB (provider limits may apply)</div>
+              <div id="promoVideoFileName" class="muted small"></div>
+            </label>
+          </div>
+          <div class="copy-row">
+            <input id="promoVideoUrl" class="input" placeholder="Uploaded promo video URL will appear here" readonly />
+            <button id="copyPromoVideo" class="icon-button" data-copy="promoVideoUrl" aria-label="Copy promo video URL">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="promoVideoStatus" class="promo-status muted small">No video uploaded yet.</div>
+          <video id="promoVideoPreview" class="promo-upload-preview" controls playsinline></video>
+          <div class="hero-actions" style="margin-top: 10px;">
+            <button id="savePromoVideo" class="button green">Save Promo Video</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 section">
+        <div class="card">
+          <h3>Link Performance</h3>
+          <p class="muted">Daily usage in the last 7 days.</p>
+          <div class="form-grid" style="margin-bottom:12px">
+            <select id="linkRange" class="input">
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+              <option value="custom">Custom range</option>
+            </select>
+            <input id="linkFrom" class="input" type="date" />
+            <input id="linkTo" class="input" type="date" />
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="muted small">Total Clicks</div>
+              <div id="linkTotal" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="muted small">Last Opened</div>
+              <div id="linkLast" class="kpi-value">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="muted small">Orders from Link</div>
+              <div id="linkOrders" class="kpi-value">0</div>
+            </div>
+          </div>
+          <div id="linkChart" class="chart" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initLinks();</script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
+      caches?.keys?.().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Cart</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260402fusion2" />
+</head>
+<body class="menu-body cart-page-body">
+  <header class="topbar menu-topbar">
+    <div class="brand">AAHA</div>
+    <a href="/menu" class="ghost">Back to Menu</a>
+  </header>
+
+  <main class="page">
+    <section class="cart-page-shell section">
+      <div class="card glow reveal-card">
+        <div class="cart-header">
+          <div>
+            <div class="eyebrow">Checkout</div>
+            <h1>Your Cart</h1>
+            <p class="muted">Select items, manage quantity, and place your WhatsApp order smoothly.</p>
+          </div>
+          <span id="cartPageCount" class="badge">0 items</span>
+        </div>
+
+        <div class="cart-actions section">
+          <button id="selectAllBtn" class="ghost" type="button">Select All</button>
+          <button id="removeSelectedBtn" class="button secondary" type="button">Remove Selected</button>
+          <button id="clearCartBtn" class="button red" type="button">Remove All</button>
+          <a href="/menu" class="button green">Continue Shopping</a>
+        </div>
+
+        <div id="cartEmpty" class="cart-empty-state" style="display:none;">
+          <h3>Your cart is empty</h3>
+          <p class="muted">Go back to the menu and add products you want to order.</p>
+          <a href="/menu" class="button">Browse Menu</a>
+        </div>
+
+        <div id="cartTableWrap" class="cart-table-wrap">
+          <table class="table cart-table cart-table-extended">
+            <thead>
+              <tr>
+                <th class="cart-select-col"><input id="selectAllCart" class="cart-check" type="checkbox" /></th>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cartPageRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card cart-summary-card reveal-card">
+        <div class="eyebrow">Order Summary</div>
+        <h3>Ready to checkout</h3>
+        <div class="cart-summary-list">
+          <p><span>Subtotal</span><strong id="cartPageSubtotal">Rs 0</strong></p>
+          <p><span>Delivery</span><strong id="cartPageDelivery">Rs 0</strong></p>
+          <p class="cart-summary-total"><span>Total</span><strong id="cartPageTotal">Rs 0</strong></p>
+        </div>
+        <button id="cartCheckoutBtn" class="button green" type="button">Place Order on WhatsApp</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card glow reveal-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Recommended for you</div>
+            <h3>Frequently bought together</h3>
+          </div>
+        </div>
+        <div id="cartRecommendations" class="rec-grid"></div>
+      </div>
+    </section>
+
+    <div class="cart-sticky-ticker">
+      <div class="cart-sticky-info">
+        <strong id="cartStickyItems">0 items</strong>
+        <span id="cartStickySaved">You save Rs 0</span>
+      </div>
+      <button id="cartStickyPay" class="button">Proceed</button>
+    </div>
+  </main>
+
+  <script src="/components/menu/menu.js?v=20260402fusion2"></script>
+  <script>window.MenuApp.initCartPage();</script>
+</body>
+</html>

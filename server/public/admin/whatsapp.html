@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin WhatsApp</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>WhatsApp</h1>
+        </div>
+      </header>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <div class="tab-bar">
+        <button class="tab-button active" data-tab="waContacts">Added Contacts</button>
+        <button class="tab-button" data-tab="waEdit">Add/Edit Contact</button>
+        <button class="tab-button" data-tab="waNumbers">Registered Mobile Numbers</button>
+      </div>
+      <div class="wa-shell">
+        <div class="wa-settings card tab-section" data-section="waNumbers">
+          <div class="wa-settings-head">
+            <div>
+              <h3>Registered WhatsApp Number</h3>
+              <p class="muted">All customer orders and messages will be linked to this number.</p>
+            </div>
+            <span class="wa-status">Connected</span>
+          </div>
+          <div class="wa-number-list" id="waNumberList"></div>
+          <div class="wa-number-actions">
+            <button id="addNumber" class="button secondary">Add Number</button>
+            <button id="saveWhatsapp" class="button green">Save & Link</button>
+          </div>
+          <div class="wa-hint">Tip: Use country code without + (e.g. 91XXXXXXXXXX).</div>
+        </div>
+
+        <div class="wa-window card tab-section active" data-section="waContacts">
+          <div class="wa-left">
+            <div class="wa-search">
+              <input class="input" placeholder="Search chats..." />
+            </div>
+            <div class="wa-number-select">
+              <label class="label">Active Number</label>
+              <select id="activeNumber" class="input"></select>
+            </div>
+            <div class="wa-chats" id="waChats"></div>
+          </div>
+          <div class="wa-right">
+            <div class="wa-header">
+              <div class="wa-avatar lg" id="waActiveAvatar">A</div>
+              <div>
+                <div class="wa-name" id="waActiveName">Customer</div>
+                <div class="wa-sub" id="waActiveMeta">Number</div>
+              </div>
+              <div class="wa-actions">
+                <button id="waOpenApp" class="button green">Open in App</button>
+                <a id="waOpenWeb" class="button secondary" href="#" target="_blank" rel="noopener">Open in Web</a>
+                <button id="editContactBtn" class="button blue">Edit</button>
+              </div>
+            </div>
+            <div class="wa-detail">
+              <div class="wa-detail-row">
+                <div>
+                  <div class="label">Tag</div>
+                  <div class="wa-tag" id="waActiveTag">Customer</div>
+                </div>
+                <div class="wa-status-group">
+                  <button class="wa-status-btn active" data-status="inprocess">In Process</button>
+                  <button class="wa-status-btn" data-status="ended">Ended</button>
+                </div>
+              </div>
+              <div class="wa-detail-block">
+                <div class="label">Order Details</div>
+                <textarea id="contactOrders" class="input" rows="4" placeholder="Example: 3x Cement - Rs 1200"></textarea>
+                <button id="saveContactDetails" class="button">Save Details</button>
+              </div>
+              <div class="wa-contact-form">
+                <div class="form-grid">
+                  <div>
+                    <label class="label">Name</label>
+                    <input id="contactName" class="input" placeholder="Customer name" />
+                  </div>
+                  <div>
+                    <label class="label">Number</label>
+                    <input id="contactNumber" class="input" placeholder="10-digit number" inputmode="numeric" pattern="[0-9]*" />
+                  </div>
+                  <div>
+                    <label class="label">Tag</label>
+                    <input id="contactTag" class="input" placeholder="Customer / Staff / VIP" />
+                  </div>
+                  <div>
+                    <label class="label">Linked Number</label>
+                    <select id="contactLine" class="input"></select>
+                  </div>
+                </div>
+                <div class="wa-contact-actions">
+                  <button id="saveContact" class="button green">Save Contact</button>
+                  <button id="deleteContact" class="button red">Delete</button>
+                </div>
+              </div>
+              <div class="wa-note muted">Only name, number and status are shown here. Open WhatsApp for full chat history.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card tab-section" data-section="waEdit">
+          <h3>Add / Edit Contact</h3>
+          <p class="muted">Create or update contact details here.</p>
+          <div class="wa-contact-form">
+            <div class="form-grid">
+              <div>
+                <label class="label">Name</label>
+                <input id="contactNameAlt" class="input" placeholder="Customer name" />
+              </div>
+              <div>
+                <label class="label">Number</label>
+                <input id="contactNumberAlt" class="input" placeholder="10-digit number" inputmode="numeric" pattern="[0-9]*" />
+              </div>
+              <div>
+                <label class="label">Tag</label>
+                <input id="contactTagAlt" class="input" placeholder="Customer / Staff / VIP" />
+              </div>
+              <div>
+                <label class="label">Linked Number</label>
+                <select id="contactLineAlt" class="input"></select>
+              </div>
+            </div>
+            <div class="form-stack" style="margin-top:12px">
+              <label class="label">Order Details</label>
+              <textarea id="contactOrdersAlt" class="input" rows="4" placeholder="Example: 3x Cement - Rs 1200"></textarea>
+            </div>
+            <div class="wa-contact-actions">
+              <button id="saveContactAlt" class="button green">Save Contact</button>
+              <button id="deleteContactAlt" class="button red">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initWhatsApp();</script>
+</body>
+</html>
+
+
+

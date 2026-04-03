@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Orders</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Orders</h1>
+        </div>
+        <div class="header-actions">
+          <div id="orderSyncStatus" class="sync-pill">Live updates on</div>
+          <button id="refreshOrders" class="button secondary">Refresh</button>
+        </div>
+      </header>
+
+      <div class="tab-bar">
+        <button class="tab-button active" data-tab="orderList">Order List</button>
+        <button class="tab-button" data-tab="manualOrder">Manual Order</button>
+        <button class="tab-button" data-tab="completion">Completion</button>
+      </div>
+
+      <div id="notice" class="notice section" style="display:none"></div>
+
+      <div class="card tab-section active" data-section="orderList">
+        <div class="orders-stats">
+          <div class="stat-chip"><span>Total</span><strong id="orderStatTotal">0</strong></div>
+          <div class="stat-chip"><span>Pending</span><strong id="orderStatPending">0</strong></div>
+          <div class="stat-chip"><span>Completed</span><strong id="orderStatCompleted">0</strong></div>
+          <div class="stat-chip"><span>Last sync</span><strong id="orderLastSync">--</strong></div>
+        </div>
+        <div class="order-filter">
+          <input id="orderSearch" class="input" placeholder="Search by name or phone" />
+          <select id="orderPhoneFilter" class="input"></select>
+        </div>
+        <div id="orderList" class="order-list"></div>
+      </div>
+
+      <div class="card tab-section" data-section="completion">
+        <div class="section-title">Completion Board</div>
+        <div class="completion-grid">
+          <div class="completion-col">
+            <h3>Not Completed</h3>
+            <div id="pendingList" class="order-mini-list"></div>
+          </div>
+          <div class="completion-col">
+            <h3>Completed</h3>
+            <div id="completedList" class="order-mini-list"></div>
+          </div>
+        </div>
+        <div id="completionDetail" class="order-detail-panel"></div>
+      </div>
+
+      <div class="card tab-section" data-section="manualOrder">
+        <div class="section-title">Create Manual Order</div>
+        <div class="form-row">
+          <label class="label">Attach to existing pending order (optional)</label>
+          <select id="manualOrderTarget" class="input"></select>
+        </div>
+        <div id="manualOrderPreview"></div>
+        <div class="form-grid">
+          <div>
+            <label class="label">Customer Name</label>
+            <input id="manualCustomerName" class="input" placeholder="Customer name" />
+          </div>
+          <div>
+            <label class="label">Customer Phone</label>
+            <input id="manualCustomerPhone" class="input" placeholder="Phone number" />
+          </div>
+          <div>
+            <label class="label">Product Name</label>
+            <input id="manualProductName" class="input" placeholder="Product name" />
+          </div>
+          <div>
+            <label class="label">Amount</label>
+            <input id="manualAmount" class="input" placeholder="Amount" type="number" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="label">Remark</label>
+          <textarea id="manualRemark" class="input" rows="3" placeholder="Remark"></textarea>
+        </div>
+        <button id="createManualOrder" class="button green">Proceed</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initOrders();</script>
+</body>
+</html>

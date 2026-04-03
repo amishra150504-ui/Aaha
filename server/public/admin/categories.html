@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Categories</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Categories</h1>
+        </div>
+      </header>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <div class="stack">
+        <div class="card">
+          <div class="category-header">
+            <div>
+              <h3 id="activeCategoryTitle">Select a category</h3>
+              <p id="activeCategoryMeta" class="muted">Choose a category to view its products.</p>
+            </div>
+            <div class="category-actions">
+              <input id="catName" class="input" placeholder="New category name" />
+              <button id="saveCategory" class="button">Add Category</button>
+              <a class="button secondary" href="/admin/products.html">Open Products</a>
+            </div>
+          </div>
+
+          <div class="category-admin">
+            <div class="category-admin-head">
+              <div class="label">All Categories</div>
+              <div class="category-toolbar">
+                <label class="checkbox">
+                  <input id="selectAllCategories" type="checkbox" />
+                  <span>Select all</span>
+                </label>
+                <button id="deleteSelectedCategories" class="button red" disabled>Delete Selected</button>
+              </div>
+            </div>
+            <div id="categoryList" class="category-menu"></div>
+          </div>
+
+          <div id="categoryDetails" class="category-details"></div>
+          <div id="categoryProductToolbar" class="category-product-toolbar"></div>
+          <div id="categoryProducts" class="product-list-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initCategories();</script>
+  <script>
+    if (new URLSearchParams(window.location.search).get("embed") === "1") {
+      document.body.classList.add("embed");
+    }
+  </script>
+</body>
+</html>
+
+
+

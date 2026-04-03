@@ -1,0 +1,34 @@
+{
+  "hosting": {
+    "public": "server/public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      { "source": "/s/**", "destination": "https://server-pi-olive.vercel.app/s/:splat", "type": 302 },
+      { "source": "/admin/customer.html", "destination": "/admin/dashboard.html", "type": 302 },
+      { "source": "/admin/customer", "destination": "/admin/dashboard.html", "type": 302 }
+    ],
+    "rewrites": [
+      { "source": "/", "destination": "/links/index.html" },
+      { "source": "/admin", "destination": "/admin/login.html" },
+      { "source": "/admin/orders", "destination": "/admin/orders.html" },
+      { "source": "/admin/money", "destination": "/admin/money.html" },
+      { "source": "/admin/employees", "destination": "/admin/employees.html" },
+      { "source": "/menu", "destination": "/menu/index.html" },
+      { "source": "/links", "destination": "/links/index.html" }
+    ],
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+          { "key": "Pragma", "value": "no-cache" },
+          { "key": "Expires", "value": "0" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Analytics</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Analytics</h1>
+        </div>
+      </header>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <div class="stack">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="muted small">Total Sales (Monthly)</div>
+            <div id="salesValue" class="kpi-value">Rs 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="muted small">Total Orders (Monthly)</div>
+            <div id="ordersValue" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="muted small">Completed Sales</div>
+            <div id="completedSalesValue" class="kpi-value">Rs 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="muted small">Pending Sales</div>
+            <div id="pendingSalesValue" class="kpi-value">Rs 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="muted small">Average Order</div>
+            <div id="avgOrderValue" class="kpi-value">Rs 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="muted small">Top Product</div>
+            <div id="topProductValue" class="kpi-value">-</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Sales by Product</h3>
+          <div id="analyticsChart" class="chart"></div>
+        </div>
+        <div class="card">
+          <h3>Product Performance</h3>
+          <table class="table">
+            <thead>
+              <tr><th>Product</th><th>Quantity Sold</th><th>Revenue</th></tr>
+            </thead>
+            <tbody id="analyticsRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initAnalytics();</script>
+</body>
+</html>
+
+
+

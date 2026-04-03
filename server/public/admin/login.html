@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Login</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-brand">AAHA Admin</div>
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to manage your store and operations.</p>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <form id="loginForm">
+        <div class="section">
+          <label class="label">Username</label>
+          <input id="username" class="input" placeholder="admin" />
+        </div>
+        <div class="section">
+          <label class="label">Password</label>
+          <div class="password-row">
+            <input id="password" class="input" type="password" placeholder="Password" />
+            <button type="button" id="togglePwd" class="icon-button" aria-label="Toggle password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initLogin();</script>
+</body>
+</html>
+
+
+

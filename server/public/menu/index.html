@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Menu</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260402fusion2" />
+  
+</head>
+<body class="menu-body">
+  <header class="topbar menu-topbar">
+    <div class="brand">AAHA</div>
+    <div class="quick-toggle" role="tablist" aria-label="Shopping mode">
+      <button class="quick-toggle-btn active" type="button">Quick</button>
+      <button class="quick-toggle-btn" type="button">Shop All</button>
+    </div>
+  </header>
+  <main class="page">
+    <section class="menu-hero section">
+      <div class="promo-stage card glow reveal-card">
+        <div id="promoVideoWrap" class="promo-video promo-video-xl">
+          <video id="promoVideo" class="promo-video-el" autoplay loop playsinline>
+            <source src="" type="video/mp4" />
+          </video>
+          <button id="promoSoundToggle" type="button" class="promo-sound-toggle">Sound: Off</button>
+          <div class="promo-overlay">
+            <div class="promo-title">AAHA Story</div>
+            <div class="promo-sub">Fresh essentials. Trusted quality. Lightning delivery.</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-copy reveal-card">
+          <div class="eyebrow">AAHA DELIVERY</div>
+          <h1>Fresh essentials, delivered fast.</h1>
+          <p class="muted">Curated products, transparent pricing, and a WhatsApp-first checkout.</p>
+          <div id="quickShortcutRow" class="quick-shortcuts"></div>
+          <div class="stack" style="margin-top:14px">
+            <div class="tag">Today Special Deals</div>
+            <div class="tag">Combo Offers & Savings</div>
+            <div class="tag">Limited Time Festival Discounts</div>
+          </div>
+        </div>
+        <div class="card glow why-card reveal-card">
+          <div class="promo-head">
+            <div>
+              <h3>Why customers love AAHA</h3>
+              <p class="muted">Fast delivery, verified products, and a simple WhatsApp checkout.</p>
+            </div>
+            <span class="badge">Always On</span>
+          </div>
+          <div class="stack" style="margin-top:12px">
+            <div class="tag">Live WhatsApp updates</div>
+            <div class="tag">Smart delivery charge</div>
+            <div class="tag">Freshness first sourcing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card glow reveal-card menu-search-hub">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Quick Find</div>
+            <h3>Search products and browse categories</h3>
+          </div>
+        </div>
+        <div class="menu-search">
+          <div class="search-bar">
+            <input id="searchInput" class="input" placeholder="Search products" />
+            <select id="categoryFilter" class="input" style="max-width:220px"></select>
+          </div>
+          <div class="quick-tools">
+            <button id="openFilterSheet" class="chip">Filters</button>
+            <button id="openSortSheet" class="chip">Sort</button>
+          </div>
+          <div id="categoryChips" class="chip-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="customerReqs" class="section"></div>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Shop by Category</div>
+          <h2>Popular picks</h2>
+        </div>
+      </div>
+      <div id="categoryBanners" class="banner-row reveal-card"></div>
+    </section>
+
+    <section class="section">
+      <div class="menu-card-grid reveal-card" id="productGrid"></div>
+    </section>
+
+    <a id="cartFab" class="cart-fab" href="/menu/cart.html" aria-label="View Cart">
+      <span class="cart-fab-meta">
+        <strong id="cartFabCount">0</strong>
+        <small id="cartFabSave">0 saved</small>
+      </span>
+      <span class="cart-fab-btn">View Cart</span>
+    </a>
+    <a id="miniCartStrip" class="mini-cart-strip" href="/menu/cart.html" aria-label="View cart savings">
+      <div class="mini-cart-text">
+        <strong id="miniCartItems">0 item</strong>
+        <span id="miniCartSavings">You save Rs 0</span>
+      </div>
+      <span class="mini-cart-action">View Cart</span>
+    </a>
+
+    <nav class="menu-bottom-nav" aria-label="Customer navigation">
+      <a class="active" href="/menu">Home</a>
+      <a href="#categoryBanners">Categories</a>
+      <a href="#quickShortcutRow">Offers</a>
+      <a href="/menu/cart.html">Cart</a>
+    </nav>
+
+    <section id="searchOverlay" class="search-overlay" aria-hidden="true">
+      <div class="search-overlay-inner">
+        <div class="search-overlay-top">
+          <button id="closeSearchOverlay" class="icon-circle" type="button" aria-label="Close search">←</button>
+          <input id="searchOverlayInput" class="input" placeholder="Search in AAHA..." />
+        </div>
+        <div class="quick-tools search-overlay-tools">
+          <button id="openFilterSheetOverlay" class="chip">Filters</button>
+          <button id="openSortSheetOverlay" class="chip">Sort</button>
+        </div>
+        <div class="search-block">
+          <div class="search-block-head">
+            <h4>Past searches</h4>
+            <button id="clearRecentSearches" class="ghost small-btn" type="button">Clear</button>
+          </div>
+          <div id="recentSearchChips" class="chip-row"></div>
+        </div>
+        <div class="search-block">
+          <div class="search-block-head"><h4>Suggestions</h4></div>
+          <div id="searchSuggestions" class="search-suggestions"></div>
+        </div>
+        <div class="search-block">
+          <div class="search-block-head"><h4>Results</h4></div>
+          <div id="overlayProductGrid" class="menu-card-grid menu-card-grid-dense"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="filterSheet" class="bottom-sheet" aria-hidden="true">
+      <div class="sheet-backdrop" data-close-sheet="filter"></div>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <h4>Filters</h4>
+          <button class="icon-circle" data-close-sheet="filter" type="button">×</button>
+        </div>
+        <div class="sheet-body">
+          <label class="label">Category</label>
+          <select id="sheetCategoryFilter" class="input"></select>
+          <label class="checkbox" style="margin-top:10px">
+            <input id="sheetInStockOnly" type="checkbox" />
+            <span>In stock only</span>
+          </label>
+        </div>
+        <div class="sheet-footer">
+          <button id="applyFilterSheet" class="button">Apply Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sortSheet" class="bottom-sheet" aria-hidden="true">
+      <div class="sheet-backdrop" data-close-sheet="sort"></div>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <h4>Sort</h4>
+          <button class="icon-circle" data-close-sheet="sort" type="button">×</button>
+        </div>
+        <div class="sheet-body sheet-sort-options">
+          <label class="radio-line"><input type="radio" name="menuSort" value="relevance" checked /> Relevance</label>
+          <label class="radio-line"><input type="radio" name="menuSort" value="price_asc" /> Price: Low to high</label>
+          <label class="radio-line"><input type="radio" name="menuSort" value="price_desc" /> Price: High to low</label>
+          <label class="radio-line"><input type="radio" name="menuSort" value="name_asc" /> Name: A to Z</label>
+        </div>
+        <div class="sheet-footer">
+          <button id="applySortSheet" class="button">Apply Sort</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/components/menu/menu.js?v=20260402fusion2"></script>
+  <script>window.MenuApp.initMenu();</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Money Tracker</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Finance</div>
+          <h1>Money Tracker</h1>
+        </div>
+      </header>
+
+      <div class="tab-bar">
+        <button class="tab-button active" data-tab="moneyReceived">Money Received</button>
+        <button class="tab-button" data-tab="expenses">Expenses</button>
+        <button class="tab-button" data-tab="cashBank">Cash-Bank Transaction</button>
+        <button class="tab-button" data-tab="ledger">Ledger</button>
+      </div>
+
+      <div id="notice" class="notice section" style="display:none"></div>
+
+      <div class="card tab-section active" data-section="moneyReceived">
+        <div class="sub-tab-bar">
+          <button class="subtab-button active" data-subtab="receivedCustomer">Customer</button>
+          <button class="subtab-button" data-subtab="receivedOther">Others</button>
+        </div>
+        <div class="subtab-section active" data-subsection="receivedCustomer">
+          <div class="section-title">Customer Payments</div>
+          <div class="form-grid">
+            <div><label class="label">Customer Name</label><input id="mrCustName" class="input" /></div>
+            <div><label class="label">Customer Phone</label><input id="mrCustPhone" class="input" /></div>
+            <div><label class="label">Amount</label><input id="mrCustAmount" class="input" type="number" /></div>
+            <div>
+              <label class="label">Payment Method</label>
+              <div class="pill-group">
+                <button class="pill active" data-payment="cash" id="mrCustCash">Cash</button>
+                <button class="pill" data-payment="bank" id="mrCustBank">Bank</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="label">Remarks</label>
+            <textarea id="mrCustRemark" class="input" rows="2"></textarea>
+          </div>
+          <div class="form-row">
+            <label class="label">Customer Feedback</label>
+            <textarea id="mrCustFeedback" class="input" rows="2"></textarea>
+          </div>
+          <button id="saveMrCustomer" class="button">Save Customer Payment</button>
+          <div id="mrCustomerList" class="table-space"></div>
+        </div>
+        <div class="subtab-section" data-subsection="receivedOther">
+          <div class="section-title">Other Receipts</div>
+          <div class="form-grid">
+            <div><label class="label">Name</label><input id="mrOtherName" class="input" /></div>
+            <div><label class="label">Amount</label><input id="mrOtherAmount" class="input" type="number" /></div>
+            <div>
+              <label class="label">Payment Method</label>
+              <div class="pill-group">
+                <button class="pill active" data-payment="cash" id="mrOtherCash">Cash</button>
+                <button class="pill" data-payment="bank" id="mrOtherBank">Bank</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="label">Remarks</label>
+            <textarea id="mrOtherRemark" class="input" rows="2"></textarea>
+          </div>
+          <button id="saveMrOther" class="button">Save Receipt</button>
+          <div id="mrOtherList" class="table-space"></div>
+        </div>
+      </div>
+
+      <div class="card tab-section" data-section="expenses">
+        <div class="sub-tab-bar">
+          <button class="subtab-button active" data-subtab="expenseSalary">Employee Salary</button>
+          <button class="subtab-button" data-subtab="expenseCompany">Company Expenses</button>
+        </div>
+        <div class="subtab-section active" data-subsection="expenseSalary">
+          <div class="section-title">Salary Payments</div>
+          <div id="salaryEmployeeList" class="employee-mini-grid"></div>
+          <div id="salaryForm" class="salary-form" style="display:none">
+            <div class="form-grid">
+              <div><label class="label">Amount</label><input id="salaryAmount" class="input" type="number" /></div>
+              <div>
+                <label class="label">Payment Method</label>
+                <div class="pill-group">
+                  <button class="pill active" data-payment="cash" id="salaryCash">Cash</button>
+                  <button class="pill" data-payment="bank" id="salaryBank">Bank</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="label">Remarks</label>
+              <textarea id="salaryRemark" class="input" rows="2"></textarea>
+            </div>
+            <button id="saveSalary" class="button">Save Salary</button>
+          </div>
+          <div id="salaryList" class="table-space"></div>
+        </div>
+        <div class="subtab-section" data-subsection="expenseCompany">
+          <div class="section-title">Company Expenses</div>
+          <div class="form-grid">
+            <div><label class="label">Amount</label><input id="companyAmount" class="input" type="number" /></div>
+            <div>
+              <label class="label">Payment Method</label>
+              <div class="pill-group">
+                <button class="pill active" data-payment="cash" id="companyCash">Cash</button>
+                <button class="pill" data-payment="bank" id="companyBank">Bank</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="label">Remarks</label>
+            <textarea id="companyRemark" class="input" rows="2"></textarea>
+          </div>
+          <button id="saveCompanyExpense" class="button">Save Expense</button>
+          <div id="companyExpenseList" class="table-space"></div>
+        </div>
+      </div>
+
+      <div class="card tab-section" data-section="cashBank">
+        <div class="sub-tab-bar">
+          <button class="subtab-button active" data-subtab="cashToBank">Cash to Bank</button>
+          <button class="subtab-button" data-subtab="bankWithdraw">Bank Withdrawal</button>
+        </div>
+        <div class="subtab-section active" data-subsection="cashToBank">
+          <div class="section-title">Cash Deposits</div>
+          <div class="form-grid">
+            <div><label class="label">Amount</label><input id="cashToBankAmount" class="input" type="number" /></div>
+          </div>
+          <div class="form-row">
+            <label class="label">Remarks</label>
+            <textarea id="cashToBankRemark" class="input" rows="2"></textarea>
+          </div>
+          <button id="saveCashToBank" class="button">Save Deposit</button>
+          <div id="cashToBankList" class="table-space"></div>
+        </div>
+        <div class="subtab-section" data-subsection="bankWithdraw">
+          <div class="section-title">Bank Withdrawals</div>
+          <div class="form-grid">
+            <div><label class="label">Amount</label><input id="bankWithdrawAmount" class="input" type="number" /></div>
+          </div>
+          <div class="form-row">
+            <label class="label">Remarks</label>
+            <textarea id="bankWithdrawRemark" class="input" rows="2"></textarea>
+          </div>
+          <button id="saveBankWithdraw" class="button">Save Withdrawal</button>
+          <div id="bankWithdrawList" class="table-space"></div>
+        </div>
+      </div>
+
+      <div class="card tab-section" data-section="ledger">
+        <div class="section-title">Ledger Overview</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Cash Ledger</div>
+            <div id="ledgerCash" class="kpi-value">Rs 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Bank Ledger</div>
+            <div id="ledgerBank" class="kpi-value">Rs 0</div>
+          </div>
+        </div>
+        <div id="ledgerList" class="table-space"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initMoney();</script>
+</body>
+</html>

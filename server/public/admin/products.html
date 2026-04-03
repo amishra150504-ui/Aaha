@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Products</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Products</h1>
+        </div>
+      </header>
+      <div class="tab-bar">
+        <button class="tab-button active" data-tab="create">Create Product</button>
+        <button class="tab-button" data-tab="list">Added Products</button>
+        <button class="tab-button" data-tab="categories">Categories</button>
+        <button class="tab-button tab-green" data-tab="customer">Customer Menu</button>
+      </div>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <div class="stack">
+        <div class="card tab-section active" id="createProductSection" data-section="create">
+          <h3>Create Product</h3>
+          <div id="editBanner" class="edit-banner" style="display:none">
+            <div>
+              <strong>Editing Product</strong>
+              <div id="editProductName" class="muted small"></div>
+            </div>
+            <button id="cancelEdit" class="ghost">Cancel</button>
+          </div>
+          <div class="form-grid">
+            <input id="prodTitle" class="input" placeholder="Title" />
+            <input id="prodPrice" class="input" placeholder="Price" type="number" />
+            <input id="prodBrand" class="input" placeholder="Brand" />
+            <input id="prodType" class="input" placeholder="Type" />
+            <input id="prodWeight" class="input" placeholder="Weight (e.g. 500g)" />
+            <input id="prodStock" class="input" placeholder="Stock" type="number" />
+            <div class="category-picker">
+              <div class="label">Item</div>
+              <div class="category-input-row">
+                <input id="categorySearch" class="input" placeholder="Search item..." autocomplete="off" />
+                <button id="addCategoryBtn" class="button secondary">Add Category</button>
+              </div>
+              <div id="categoryOptions" class="category-dropdown"></div>
+              <div id="categoryEmpty" class="category-empty" style="display:none">No items found</div>
+              <div id="categorySelected" class="category-selected"></div>
+            </div>
+          </div>
+          <div class="form-stack" style="margin-top:12px">
+            <label class="label">Description</label>
+            <textarea id="prodDesc" class="input" rows="3" placeholder="Short product description"></textarea>
+          </div>
+          <div class="media-preview">
+            <div>
+              <div id="imagePreviewExisting" class="preview-grid"></div>
+            </div>
+            <div>
+              <div id="videoPreviewExisting" class="preview-grid"></div>
+            </div>
+          </div>
+          <div class="upload-grid">
+            <div class="upload-box">
+              <label class="label">Product Images</label>
+              <div id="imageDrop" class="dropzone">
+                <input id="prodFiles" type="file" multiple accept="image/*" />
+                <div class="drop-text">Drag & drop images here or click to upload</div>
+              </div>
+              <div class="muted small">Upload images (JPG/PNG)</div>
+            </div>
+            <div class="upload-box">
+              <label class="label">Product Videos</label>
+              <div id="videoDrop" class="dropzone">
+                <input id="prodVideoFiles" type="file" multiple accept="video/*" />
+                <div class="drop-text">Drag & drop videos here or click to upload</div>
+              </div>
+              <div class="muted small">Upload videos (MP4)</div>
+            </div>
+          </div>
+          <button id="saveProduct" class="button" style="margin-top:12px">Save Product</button>
+
+          <div class="bulk-card">
+            <div class="bulk-head">
+              <div>
+                <div class="eyebrow">Bulk Upload</div>
+                <h4>Import Products via CSV/XLSX</h4>
+              </div>
+              <span class="badge">Images/Videos added later</span>
+            </div>
+            <p class="muted small">Download the template, fill it in Google Sheets, then upload here. If a category doesn't exist, it will be created automatically.</p>
+            <div class="bulk-actions">
+              <button id="downloadTemplateCsv" class="button secondary">Download CSV Template</button>
+              <button id="downloadTemplateXlsx" class="button secondary">Download XLSX Template</button>
+              <label class="button">
+                Upload CSV/XLSX
+                <input id="bulkFile" type="file" accept=".csv,.xlsx" />
+              </label>
+            </div>
+            <div id="bulkWarnings" class="bulk-warnings"></div>
+            <div id="bulkPreview" class="bulk-preview"></div>
+            <div class="bulk-footer">
+              <button id="bulkProceed" class="button green" disabled>Proceed Import</button>
+            </div>
+          </div>
+        </div>
+        <div class="card tab-section" id="productsListSection" data-section="list">
+          <div class="orders-stats">
+            <div class="stat-chip"><span>Total Products</span><strong id="productStatTotal">0</strong></div>
+            <div class="stat-chip"><span>Out of Stock</span><strong id="productStatOut">0</strong></div>
+            <div class="stat-chip"><span>Last Sync</span><strong id="productLastSync">--</strong></div>
+          </div>
+          <div class="card-header-row">
+            <h3>Added Products</h3>
+            <div class="table-actions">
+              <span id="productSyncStatus" class="sync-pill">Live</span>
+              <button id="refreshProductsBtn" class="ghost" type="button">Refresh</button>
+              <select id="stockFilter" class="input select-sm">
+                <option value="all">All Products</option>
+                <option value="out">Out of Stock</option>
+              </select>
+              <select id="categoryFilterProducts" class="input select-sm">
+                <option value="all">All Categories</option>
+              </select>
+              <input id="bulkStockValue" class="input input-sm" type="number" min="0" placeholder="Restock qty" />
+              <button id="applyBulkStock" class="button green" disabled>Apply Stock</button>
+              <label class="checkbox">
+                <input id="selectAllProducts" type="checkbox" />
+                <span>Select all</span>
+              </label>
+              <button id="deleteSelectedProducts" class="button red" disabled>Delete Selected</button>
+            </div>
+          </div>
+          <table class="table table-spacious">
+            <thead>
+              <tr><th>Select</th><th>Image</th><th>Title</th><th>Category</th><th>Price</th><th>Weight</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+        </div>
+        <div class="card tab-section" id="categoriesSection" data-section="categories">
+          <h3>Categories</h3>
+          <div class="menu-embed">
+            <iframe src="/admin/categories.html?embed=1" title="Categories"></iframe>
+          </div>
+        </div>
+        <div class="card tab-section" id="customerMenuSection" data-section="customer">
+          <h3>Customer Menu Preview</h3>
+          <p class="muted">This is the customer menu your users will see.</p>
+          <div class="menu-embed">
+            <iframe src="/menu/index.html" title="Customer Menu"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initProducts();</script>
+</body>
+</html>
+
+
+

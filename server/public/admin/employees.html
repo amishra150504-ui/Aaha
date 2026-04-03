@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Employee Registration</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">HR</div>
+          <h1>Employee Registration</h1>
+        </div>
+      </header>
+
+      <div class="tab-bar">
+        <button class="tab-button active" data-tab="employeeEntry">Employee Entry</button>
+        <button class="tab-button" data-tab="employeeManage">Management</button>
+        <button class="tab-button" data-tab="attendance">Attendance</button>
+      </div>
+
+      <div id="notice" class="notice section" style="display:none"></div>
+
+      <div class="card tab-section active" data-section="employeeEntry">
+        <div class="section-title">Add Employee</div>
+        <div class="form-grid">
+          <div><label class="label">Name</label><input id="empName" class="input" /></div>
+          <div><label class="label">Phone</label><input id="empPhone" class="input" /></div>
+          <div><label class="label">Address</label><input id="empAddress" class="input" /></div>
+          <div><label class="label">Aadhar Number</label><input id="empAadhar" class="input" /></div>
+        </div>
+        <div class="upload-row">
+          <div class="upload-card" id="empPhotoDrop">
+            <div class="upload-title">Employee Photo</div>
+            <div class="upload-hint">Drag & drop or click to upload (JPG/PNG)</div>
+            <input id="empPhotoInput" type="file" accept="image/*" />
+          </div>
+          <div class="upload-card" id="empAadharDrop">
+            <div class="upload-title">Aadhar Card</div>
+            <div class="upload-hint">Drag & drop or click to upload</div>
+            <input id="empAadharInput" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="label">Remarks</label>
+          <textarea id="empRemarks" class="input" rows="3"></textarea>
+        </div>
+        <button id="saveEmployee" class="button">Save Employee</button>
+      </div>
+
+      <div class="card tab-section" data-section="employeeManage">
+        <div class="section-title">Employee Management</div>
+        <div id="employeeCards" class="employee-grid"></div>
+        <div id="employeeDetail" class="employee-detail" style="display:none"></div>
+      </div>
+
+      <div class="card tab-section" data-section="attendance">
+        <div class="section-title">Attendance</div>
+        <div id="attendanceList" class="table-space"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initEmployees();</script>
+</body>
+</html>

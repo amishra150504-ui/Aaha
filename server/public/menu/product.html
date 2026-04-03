@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Product</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="menu-body">
+  <header class="topbar menu-topbar">
+    <div class="brand">AAHA</div>
+  </header>
+  <main class="page pdp-page">
+    <section class="pdp-shell">
+      <div class="pdp-left card glow reveal-card">
+        <a class="tag" href="/menu/index.html">Back to menu</a>
+        <div class="pdp-gallery">
+          <div class="pdp-main-media">
+            <img id="pdpMainImage" class="pdp-main-image" src="" alt="Product image" />
+          </div>
+          <div id="pdpThumbs" class="pdp-thumbs"></div>
+        </div>
+        <div id="prodVideos" class="video-grid"></div>
+      </div>
+      <div class="pdp-right card glow reveal-card">
+        <div class="eyebrow">AAHA Premium Selection</div>
+        <h1 id="prodTitle" class="pdp-title"></h1>
+        <p id="prodDesc" class="muted pdp-desc"></p>
+        <div id="prodPrice" class="price-tag pdp-price"></div>
+        <div class="pdp-offer-slot">
+          <div class="eyebrow">Offers (Coming Soon)</div>
+          <div class="muted">Reserved area for seasonal offers, coupons, and combo deals.</div>
+        </div>
+        <div id="prodMeta" class="meta-grid"></div>
+        <div class="pdp-actions">
+          <button id="addToCart" class="button green pdp-cta">Add to cart</button>
+          <a href="/menu/index.html" class="button secondary">Continue shopping</a>
+        </div>
+        <div class="pdp-trust">
+          <div class="tag">Fast WhatsApp confirmation</div>
+          <div class="tag">Verified quality products</div>
+          <div class="tag">Smart delivery charge</div>
+        </div>
+      </div>
+    </section>
+    <section class="card glow reveal-card pdp-related-section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">More Choices</div>
+          <h3>Related products</h3>
+        </div>
+      </div>
+      <div id="relatedProducts" class="related-grid"></div>
+    </section>
+  </main>
+  <script src="/components/menu/menu.js?v=20260331fix1"></script>
+  <script>window.MenuApp.initProductDetails();</script>
+</body>
+</html>

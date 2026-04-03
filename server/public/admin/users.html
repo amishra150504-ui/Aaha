@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Users</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Users</h1>
+        </div>
+      </header>
+      <div class="tab-bar">
+        <button class="tab-button active" data-tab="createUser">Add New User</button>
+        <button class="tab-button" data-tab="manageUsers">User Management</button>
+      </div>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <div class="card user-card tab-section active" data-section="createUser">
+        <div class="user-header">
+          <div>
+            <h3 id="userFormTitle">Add New User</h3>
+            <p class="muted">Create staff or admin accounts with precise permissions.</p>
+          </div>
+          <div class="user-actions">
+            <button id="cancelUserEdit" class="ghost" style="display:none">Cancel</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="label">User ID</label>
+            <input id="userUsername" class="input" placeholder="e.g. staff1" />
+          </div>
+          <div>
+            <label class="label">Password</label>
+            <div class="password-row">
+              <input id="userPassword" class="input" placeholder="Enter password" type="password" />
+              <button type="button" id="toggleUserPwd" class="icon-button" aria-label="Toggle password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="label">Full Name</label>
+            <input id="userFullName" class="input" placeholder="Enter full name" />
+          </div>
+          <div>
+            <label class="label">Role</label>
+            <select id="userRole" class="input">
+              <option value="staff">Staff</option>
+              <option value="admin">Admin</option>
+              <option value="super_admin">Super Admin</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Phone</label>
+            <input id="userPhone" class="input" placeholder="Phone number" />
+          </div>
+        </div>
+        <div id="permissionBox" class="checkbox-grid" style="margin-top:12px">
+          <label class="checkbox"><input id="perm_add_product" type="checkbox" /><span>Add Product</span></label>
+          <label class="checkbox"><input id="perm_edit_product" type="checkbox" /><span>Edit Product</span></label>
+          <label class="checkbox"><input id="perm_delete_product" type="checkbox" /><span>Delete Product</span></label>
+          <label class="checkbox"><input id="perm_view_orders" type="checkbox" /><span>View Orders</span></label>
+          <label class="checkbox"><input id="perm_manage_orders" type="checkbox" /><span>Manage Orders</span></label>
+          <label class="checkbox"><input id="perm_view_analytics" type="checkbox" /><span>View Analytics</span></label>
+          <label class="checkbox"><input id="perm_manage_categories" type="checkbox" /><span>Manage Categories</span></label>
+          <label class="checkbox"><input id="perm_manage_users" type="checkbox" /><span>User Page</span></label>
+          <label class="checkbox"><input id="perm_manage_whatsapp" type="checkbox" /><span>WhatsApp Page</span></label>
+          <label class="checkbox"><input id="perm_manage_money" type="checkbox" /><span>Money Tracker</span></label>
+          <label class="checkbox"><input id="perm_manage_employees" type="checkbox" /><span>Employee Registration</span></label>
+        </div>
+        <div class="user-footer">
+          <button id="saveUser" class="button">Save User</button>
+        </div>
+      </div>
+
+      <div class="card user-table tab-section" data-section="manageUsers">
+        <div class="user-table-header">
+          <h3>User Management</h3>
+          <div class="user-search">
+            <input id="userSearch" class="input" placeholder="Search users" />
+          </div>
+        </div>
+        <table class="table table-spacious">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Phone</th><th>Role</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initUsers();</script>
+</body>
+</html>
+
+
+

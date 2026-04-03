@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Dashboard</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260331fix1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Control Center</h1>
+        </div>
+        <a class="ghost" href="/admin/dashboard.html">Refresh</a>
+      </header>
+      <div id="notice" class="notice section" style="display:none"></div>
+      <div class="grid-2">
+        <div class="card hero-card">
+          <h3>Quick Snapshot</h3>
+          <p class="muted">Key numbers for the current month.</p>
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">Total Sales</div>
+              <div id="totalSales" class="stat-value">Rs 0</div>
+            </div>
+            <div>
+              <div class="stat-label">Orders</div>
+              <div id="totalOrders" class="stat-value">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Inventory Health</h3>
+          <p class="muted">Categories and products tracked.</p>
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">Categories</div>
+              <div id="catCount" class="stat-value">0</div>
+            </div>
+            <div>
+              <div class="stat-label">Products</div>
+              <div id="prodCount" class="stat-value">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Customer Share Link</h3>
+        <p class="muted">Use this link only for customers. Staff access is managed in User Management.</p>
+        <div class="copy-row">
+          <input id="portalLink" class="input" readonly />
+          <button id="copyPortal" class="icon-button" aria-label="Copy link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/components/admin/admin.js?v=20260331fix1"></script>
+  <script>window.AdminApp.initDashboard();</script>
+</body>
+</html>
+
+
+
