@@ -19,6 +19,7 @@ const uploadRoutes = require("./routes/uploadRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
 const webhookRoutes = require("./routes/webhookRoutes");
 const linkRoutes = require("./routes/linkRoutes");
+const templateRoutes = require("./routes/templateRoutes");
 
 dotenv.config();
 // eslint-disable-next-line no-console
@@ -56,6 +57,7 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/webhooks", webhookRoutes);
 app.use("/api/links", linkRoutes);
+app.use("/api/templates", templateRoutes);
 
 app.get("/admin", (req, res) => {
   res.redirect("/admin/login.html");

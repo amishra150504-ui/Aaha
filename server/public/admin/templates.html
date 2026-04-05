@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAHA Admin Message Templates</title>
+  <link rel="stylesheet" href="/components/shared/styles.css?v=20260403templates1" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">AAHA Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/links.html">Link</a>
+        <a href="/admin/whatsapp.html" data-perm="manage_whatsapp">WhatsApp</a>
+        <a href="/admin/templates.html">Message Template</a>
+        <a href="/admin/products.html">Products</a>
+        <a href="/admin/orders.html" data-perm="manage_orders">Orders</a>
+        <a href="/admin/money.html" data-perm="manage_money">Money Tracker</a>
+        <a href="/admin/employees.html" data-perm="manage_employees">Employee Registration</a>
+        <a href="/admin/users.html" data-perm="manage_users">Users</a>
+        <a href="/admin/analytics.html" data-perm="view_analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userName" class="user-pill"></div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <header class="content-header">
+        <div>
+          <div class="eyebrow">Operations</div>
+          <h1>Message Template</h1>
+        </div>
+      </header>
+
+      <div class="tab-bar">
+        <button class="tab-button active" data-tab="templateCreate">Add New Template</button>
+        <button class="tab-button" data-tab="templateList">Added Templates</button>
+      </div>
+
+      <div id="notice" class="notice section" style="display:none"></div>
+
+      <div class="card tab-section active template-create-card" data-section="templateCreate">
+        <div class="template-create-head">
+          <div>
+            <h3 id="templateFormTitle">Add New Template</h3>
+            <p class="muted">Create reusable message formats for fast WhatsApp replies.</p>
+          </div>
+          <div class="template-tips">
+            <span class="template-tip">Order confirmation</span>
+            <span class="template-tip">Delivery update</span>
+            <span class="template-tip">Payment reminder</span>
+          </div>
+        </div>
+        <div class="template-form-grid">
+          <div class="template-field">
+            <label class="label">Message Type</label>
+            <input id="templateType" class="input template-input" placeholder="e.g. Order Confirmation" />
+          </div>
+          <div class="template-field">
+            <label class="label">Message</label>
+            <div class="template-message-wrap">
+              <div class="template-message-tools">
+                <span class="template-tools-label">Quick tokens</span>
+                <button type="button" class="template-token" data-token="{customer_name}">Customer Name</button>
+                <button type="button" class="template-token" data-token="{order_no}">Order No</button>
+                <button type="button" class="template-token" data-token="{amount}">Amount</button>
+                <button type="button" class="template-token" data-token="{delivery_time}">Delivery Time</button>
+              </div>
+              <textarea id="templateMessage" class="template-textarea" rows="8" placeholder="Write template message"></textarea>
+              <div class="template-message-foot">
+                <span>Use clear and short lines for faster customer replies.</span>
+                <span id="templateCharCount">0 characters</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="template-footer">
+          <button id="saveTemplate" class="button template-save-btn">Save Template</button>
+          <button id="cancelTemplateEdit" class="ghost template-cancel-btn" style="display:none">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card tab-section" data-section="templateList">
+        <div class="user-table-header">
+          <h3>Added Templates</h3>
+          <div class="user-search">
+            <input id="templateSearch" class="input" placeholder="Search by type or message" />
+          </div>
+        </div>
+        <table class="table table-spacious">
+          <thead>
+            <tr>
+              <th>Message Type</th>
+              <th>Message Template</th>
+              <th>Copy</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="templateRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/components/admin/admin.js?v=20260403templates1"></script>
+  <script>window.AdminApp.initTemplates();</script>
+</body>
+</html>

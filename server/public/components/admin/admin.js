@@ -108,13 +108,20 @@ function toBase64(file) {
   });
 }
 
-async function loadData() {
-  const [cats, prods, analytics, settings] = await Promise.all([
+async function loadData(options = {}) {
+  const {
+    includeAnalytics = true,
+    includeSettings = true
+  } = options;
+
+  const tasks = [
     apiFetch("/api/categories"),
     apiFetch("/api/products"),
-    apiFetch("/api/analytics?range=monthly"),
-    apiFetch("/api/settings/public")
-  ]);
+    includeAnalytics ? apiFetch("/api/analytics?range=monthly") : Promise.resolve(null),
+    includeSettings ? apiFetch("/api/settings/public") : Promise.resolve(null)
+  ];
+
+  const [cats, prods, analytics, settings] = await Promise.all(tasks);
   return { cats, prods, analytics, settings };
 }
 
@@ -1388,7 +1395,7 @@ async function initProducts() {
   let cats = [];
   let prods = [];
   try {
-    const data = await loadData();
+    const data = await loadData({ includeAnalytics: false, includeSettings: false });
     cats = data.cats || [];
     prods = data.prods || [];
   } catch (err) {
@@ -3560,6 +3567,216 @@ async function initUsers() {
     renderAttendance();
   }
 
+  async function initTemplates() {
+    const user = requireAuth();
+    if (!user) return;
+    renderSidebar(user);
+
+    bindTabs(".tab-button", ".tab-section");
+
+    const canManage = user.role === "admin" || user.role === "super_admin";
+    const createTab = document.querySelector('.tab-button[data-tab="templateCreate"]');
+    const listTab = document.querySelector('.tab-button[data-tab="templateList"]');
+    const createSection = document.querySelector('.tab-section[data-section="templateCreate"]');
+    const listSection = document.querySelector('.tab-section[data-section="templateList"]');
+
+    if (!canManage) {
+      if (createTab) createTab.style.display = "none";
+      if (listTab) listTab.classList.add("active");
+      if (createSection) createSection.classList.remove("active");
+      if (listSection) listSection.classList.add("active");
+    }
+
+    const templateType = document.getElementById("templateType");
+    const templateMessage = document.getElementById("templateMessage");
+    const templateRows = document.getElementById("templateRows");
+    const templateSearch = document.getElementById("templateSearch");
+    const saveTemplate = document.getElementById("saveTemplate");
+    const cancelTemplateEdit = document.getElementById("cancelTemplateEdit");
+    const formTitle = document.getElementById("templateFormTitle");
+    const templateCharCount = document.getElementById("templateCharCount");
+
+    let templates = [];
+    let editingId = null;
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function resetForm() {
+      editingId = null;
+      if (templateType) templateType.value = "";
+      if (templateMessage) templateMessage.value = "";
+      if (templateCharCount) templateCharCount.textContent = "0 characters";
+      if (cancelTemplateEdit) cancelTemplateEdit.style.display = "none";
+      if (formTitle) formTitle.textContent = "Add New Template";
+      if (saveTemplate) saveTemplate.textContent = "Save Template";
+    }
+
+    function updateCharCount() {
+      if (!templateCharCount || !templateMessage) return;
+      templateCharCount.textContent = `${(templateMessage.value || "").length} characters`;
+    }
+
+    function renderRows() {
+      if (!templateRows) return;
+      const term = (templateSearch?.value || "").trim().toLowerCase();
+      const filtered = term
+        ? templates.filter((t) =>
+            `${t.messageType} ${t.message}`.toLowerCase().includes(term)
+          )
+        : templates;
+
+      if (!filtered.length) {
+        templateRows.innerHTML = `<tr><td colspan="4"><div class="empty-state">No templates found.</div></td></tr>`;
+        return;
+      }
+
+      templateRows.innerHTML = filtered
+        .map(
+          (t) => `
+            <tr>
+              <td><strong>${escapeHtml(t.messageType)}</strong></td>
+              <td><div class="template-message-cell">${escapeHtml(t.message).replace(/\n/g, "<br/>")}</div></td>
+              <td>
+                <button class="icon-button template-copy-btn" data-copy="${t.id}" title="Copy template" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </td>
+              <td>
+                ${
+                  canManage
+                    ? `<div class="action-row">
+                         <button class="ghost" data-edit="${t.id}" type="button">Edit</button>
+                         <button class="button red" data-delete="${t.id}" type="button">Delete</button>
+                       </div>`
+                    : `<span class="muted small">View + Copy</span>`
+                }
+              </td>
+            </tr>
+          `
+        )
+        .join("");
+    }
+
+    async function refreshTemplates() {
+      templates = await apiFetch("/api/templates");
+      renderRows();
+    }
+
+    templateRows?.addEventListener("click", async (event) => {
+      const copyId = event.target.closest("[data-copy]")?.dataset.copy;
+      const editId = event.target.closest("[data-edit]")?.dataset.edit;
+      const deleteId = event.target.closest("[data-delete]")?.dataset.delete;
+
+      if (copyId) {
+        const template = templates.find((t) => t.id === copyId);
+        if (!template) return;
+        try {
+          await navigator.clipboard.writeText(template.message || "");
+          setMessage("Template copied.");
+        } catch {
+          window.prompt("Copy template:", template.message || "");
+        }
+        return;
+      }
+
+      if (!canManage) return;
+
+        if (editId) {
+          const template = templates.find((t) => t.id === editId);
+          if (!template) return;
+          editingId = template.id;
+          if (templateType) templateType.value = template.messageType || "";
+          if (templateMessage) templateMessage.value = template.message || "";
+          updateCharCount();
+          if (cancelTemplateEdit) cancelTemplateEdit.style.display = "";
+          if (formTitle) formTitle.textContent = "Edit Template";
+          if (saveTemplate) saveTemplate.textContent = "Update Template";
+          createTab?.click();
+          return;
+      }
+
+      if (deleteId) {
+        try {
+          await apiFetch(`/api/templates/${deleteId}`, { method: "DELETE" });
+          templates = templates.filter((t) => t.id !== deleteId);
+          renderRows();
+          setMessage("Template deleted.");
+        } catch (err) {
+          setMessage(err.message);
+        }
+      }
+    });
+
+    templateSearch?.addEventListener("input", renderRows);
+    templateMessage?.addEventListener("input", updateCharCount);
+    document.querySelectorAll(".template-token").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!templateMessage) return;
+        const token = btn.dataset.token || "";
+        const start = templateMessage.selectionStart ?? templateMessage.value.length;
+        const end = templateMessage.selectionEnd ?? templateMessage.value.length;
+        const value = templateMessage.value || "";
+        templateMessage.value = `${value.slice(0, start)}${token}${value.slice(end)}`;
+        const cursorPos = start + token.length;
+        templateMessage.focus();
+        templateMessage.setSelectionRange(cursorPos, cursorPos);
+        updateCharCount();
+      });
+    });
+
+    cancelTemplateEdit?.addEventListener("click", () => {
+      resetForm();
+    });
+
+    saveTemplate?.addEventListener("click", async () => {
+      if (!canManage) return;
+      const payload = {
+        messageType: templateType?.value?.trim() || "",
+        message: templateMessage?.value?.trim() || ""
+      };
+      if (!payload.messageType || !payload.message) {
+        setMessage("Message type and message are required.");
+        return;
+      }
+
+      try {
+        if (editingId) {
+          const updated = await apiFetch(`/api/templates/${editingId}`, {
+            method: "PUT",
+            body: JSON.stringify(payload)
+          });
+          templates = templates.map((t) => (t.id === updated.id ? updated : t));
+          setMessage("Template updated.");
+        } else {
+          const created = await apiFetch("/api/templates", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          templates = [created, ...templates];
+          setMessage("Template saved.");
+        }
+        resetForm();
+        renderRows();
+        listTab?.click();
+      } catch (err) {
+        setMessage(err.message);
+      }
+    });
+
+    await refreshTemplates();
+    updateCharCount();
+  }
+
   window.AdminApp = {
     initLogin,
     initDashboard,
@@ -3571,6 +3788,7 @@ async function initUsers() {
     initAnalytics,
     initOrders,
     initMoney,
-    initEmployees
+    initEmployees,
+    initTemplates
   };
 
